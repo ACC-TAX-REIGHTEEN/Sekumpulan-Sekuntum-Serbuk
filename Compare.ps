@@ -1,0 +1,5 @@
+Get-ChildItem -Path ".\PTM", ".\SBB" -Filter "*.py" | ForEach-Object {
+    "===== $($_.Directory.Name)/$($_.Name) ====="
+    Get-Content $_.FullName
+    ""
+} | Out-File -FilePath ".\compare_all.txt" -Encoding utf8
